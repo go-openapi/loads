@@ -12,11 +12,17 @@ var (
 	// YAMLMatcher matches yaml.
 	YAMLMatcher = loading.YAMLMatcher
 	// YAMLToJSON converts YAML unmarshaled data into json compatible data.
-	YAMLToJSON = yamlutils.YAMLToJSON
-	// BytesToYAMLDoc converts raw bytes to a map[string]interface{}.
-	BytesToYAMLDoc = yamlutils.BytesToYAMLDoc
+	//
+	// Deprecated: use [yamlutils.BytesToJSON] instead.
+	YAMLToJSON = yamlutils.YAMLToJSON //nolint:staticcheck // exported until the next breaking release
+	// BytesToYAMLDoc converts a YAML document to a [encoding/json.RawMessage], to pass to [YAMLToJSON].
+	//
+	// Deprecated: use [yamlutils.BytesToJSON] instead.
+	BytesToYAMLDoc = yamlutils.BytesToYAMLDoc //nolint:staticcheck // exported until the next breaking release
 	// YAMLDoc loads a yaml document from either http or a file and converts it to json.
 	YAMLDoc = loading.YAMLDoc
 	// YAMLData loads a yaml document from either http or a file.
-	YAMLData = loading.YAMLData
+	//
+	// Deprecated: use [YAMLDoc] instead.
+	YAMLData = loading.YAMLData //nolint:staticcheck // exported until the next breaking release
 )
