@@ -31,7 +31,7 @@ func TestOptionsWithDocLoader(t *testing.T) {
 	b, err := document.pathLoader.Load(optionFixture)
 	require.NoError(t, err)
 
-	trimmed, err := trimData(b)
+	trimmed, err := toJSON(b, nil)
 	require.NoError(t, err)
 
 	assert.Equal(t, trimmed, document.Raw())
