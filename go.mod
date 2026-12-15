@@ -3,9 +3,9 @@ module github.com/go-openapi/loads
 require (
 	github.com/go-openapi/analysis v1.0.3
 	github.com/go-openapi/spec v1.0.3
-	github.com/go-openapi/swag/jsonutils v0.30.0
-	github.com/go-openapi/swag/loading v0.30.0
-	github.com/go-openapi/swag/yamlutils v0.30.0
+	github.com/go-openapi/swag/jsonutils v0.30.1
+	github.com/go-openapi/swag/loading v0.30.1
+	github.com/go-openapi/swag/yamlutils v0.30.1
 	github.com/go-openapi/testify/enable/go-yaml/v2 v2.9.0
 	github.com/go-openapi/testify/v2 v2.9.0
 )
@@ -17,11 +17,11 @@ require (
 	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/jsonreference v1.0.4 // indirect
 	github.com/go-openapi/strfmt v0.28.0 // indirect
-	github.com/go-openapi/swag/conv v0.30.0 // indirect
-	github.com/go-openapi/swag/mangling v0.30.0 // indirect
-	github.com/go-openapi/swag/pools v0.30.0 // indirect
-	github.com/go-openapi/swag/stringutils v0.30.0 // indirect
-	github.com/go-openapi/swag/typeutils v0.30.0 // indirect
+	github.com/go-openapi/swag/conv v0.30.1 // indirect
+	github.com/go-openapi/swag/mangling v0.30.1 // indirect
+	github.com/go-openapi/swag/pools v0.30.1 // indirect
+	github.com/go-openapi/swag/stringutils v0.30.1 // indirect
+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
