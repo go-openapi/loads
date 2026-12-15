@@ -13,6 +13,8 @@ var (
 	YAMLMatcher = loading.YAMLMatcher
 	// YAMLToJSON converts YAML unmarshaled data into json compatible data.
 	//
+	// It is now deprecated and will become a noop in forthcoming releases.
+	//
 	// Deprecated: use [yamlutils.BytesToJSON] instead.
 	YAMLToJSON = yamlutils.YAMLToJSON //nolint:staticcheck // exported until the next breaking release
 	// BytesToYAMLDoc converts a YAML document to a [encoding/json.RawMessage], to pass to [YAMLToJSON].
@@ -20,6 +22,9 @@ var (
 	// Deprecated: use [yamlutils.BytesToJSON] instead.
 	BytesToYAMLDoc = yamlutils.BytesToYAMLDoc //nolint:staticcheck // exported until the next breaking release
 	// YAMLDoc loads a yaml document from either http or a file and converts it to json.
+	//
+	// It converts a go.yaml.in/yaml/v3.Node into JSON and is now deprecated.
+	// It will become a noop in forthcoming releases.
 	YAMLDoc = loading.YAMLDoc
 	// YAMLData loads a yaml document from either http or a file.
 	//
