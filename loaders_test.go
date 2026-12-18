@@ -19,19 +19,23 @@ import (
 )
 
 func TestLoader_EdgeCases(t *testing.T) {
-	ldr := &loader{}
-	ldr.Fn = JSONDoc
-
-	// chaining with nil is a no op
-	next := ldr.WithHead(nil)
-	require.Equal(t, ldr, next)
+	ldr := loaderFromOptions([]LoaderOption{WithDocLoader(JSONDoc)})
 
 	_, err := ldr.Load(`d\::invalid uri\`)
-	require.Error(t, err)
+	require.ErrorIs(t, err, ErrLoads)
 
-	clone := ldr.clone()
-	cnext := clone.WithHead(nil)
-	require.Equal(t, clone, cnext)
+	t.Run("a nil Fn should be skipped", func(t *testing.T) {
+		_, err := loaderFromOptions([]LoaderOption{WithDocLoaderMatches(NewDocLoaderWithMatch(nil, nil))}).Load("x.json")
+		require.ErrorIs(t, err, ErrNoLoader)
+	})
+
+	t.Run("WithDocLoaderMatches with no usable loader should not panic", func(t *testing.T) {
+		require.NotPanics(t, func() {
+			l := loaderFromOptions([]LoaderOption{WithDocLoaderMatches(), WithLoadingOptions(loading.WithTimeout(time.Second))})
+			_, err := l.Load("x.json")
+			require.ErrorIs(t, err, ErrNoLoader)
+		})
+	})
 }
 
 // errBoom is a static error used by loader tests to assert error propagation.
@@ -59,6 +63,9 @@ func TestLoaderChain(t *testing.T) {
 				require.NotPanics(t, func() {
 					_, err := chain("whatever.json")
 					require.ErrorIs(t, err, ErrNoLoader)
+					require.ErrorIs(t, err, loading.ErrNoLoader)
+					require.ErrorIs(t, err, ErrLoads)
+					require.Equal(t, 1, strings.Count(err.Error(), ErrNoLoader.Error()))
 				})
 			})
 		}
