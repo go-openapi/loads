@@ -1,7 +1,7 @@
 module github.com/go-openapi/loads
 
 require (
-	github.com/go-openapi/analysis v1.0.4
+	github.com/go-openapi/analysis v1.0.5
 	github.com/go-openapi/spec v1.0.4
 	github.com/go-openapi/swag/jsonutils v0.31.0
 	github.com/go-openapi/swag/loading v0.31.0
