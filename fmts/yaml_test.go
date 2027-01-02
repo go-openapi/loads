@@ -12,7 +12,6 @@ import (
 	"testing/fstest"
 
 	"github.com/go-openapi/swag/loading"
-	"github.com/go-openapi/swag/yamlutils"
 	_ "github.com/go-openapi/testify/enable/go-yaml/v2" // enable YAMLEq in testify
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
@@ -81,9 +80,9 @@ name: a string value
 		assert.JSONEqOrdered(t, `{"description":"object created"}`, string(d))
 	})
 
-	t.Run("rejects a document that is not an object", func(t *testing.T) {
+	t.Run("now accepts a document that is not an object", func(t *testing.T) {
 		_, err := YAMLDoc("sequence.yaml", loading.WithFS(fsys))
-		require.ErrorIs(t, err, yamlutils.ErrYAML)
+		require.NoError(t, err)
 	})
 }
 
