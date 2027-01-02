@@ -8,9 +8,11 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"testing/fstest"
 
+	"github.com/go-openapi/spec"
 	"github.com/go-openapi/swag/loading"
 	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
@@ -107,4 +109,36 @@ func TestDocument_Loader(t *testing.T) {
 		_, err = load("missing.json")
 		require.ErrorIs(t, err, fs.ErrNotExist)
 	})
+}
+
+// The same options may be used with several documents: each one keeps its own location and loader.
+func TestDocument_ExpandedSharedOptions(t *testing.T) {
+	t.Parallel()
+
+	writeSpec := func(root string) string {
+		specPath := filepath.Join(root, "swagger.json")
+		require.NoError(t, os.WriteFile(specPath, []byte(strings.ReplaceAll(splitSpec, "models.json", "../models.json")), 0o600))
+
+		return specPath
+	}
+	dir := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "models.json"), []byte(splitModels), 0o600))
+	openRoot, confinedRoot := filepath.Join(dir, "open"), filepath.Join(dir, "confined")
+	require.NoError(t, os.Mkdir(openRoot, 0o700))
+	require.NoError(t, os.Mkdir(confinedRoot, 0o700))
+
+	open, err := Spec(writeSpec(openRoot))
+	require.NoError(t, err)
+	confined, err := Spec(writeSpec(confinedRoot), WithLoadingOptions(loading.WithRoot(confinedRoot)))
+	require.NoError(t, err)
+
+	shared := new(spec.ExpandOptions)
+	_, err = open.Expanded(shared)
+	require.NoError(t, err)
+	assert.Empty(t, shared.RelativeBase)
+	assert.Nil(t, shared.PathLoader)
+
+	// the $ref leads out of the root
+	_, err = confined.Expanded(shared)
+	require.Error(t, err)
 }

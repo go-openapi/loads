@@ -193,16 +193,12 @@ func (d *Document) Expanded(options ...*spec.ExpandOptions) (*Document, error) {
 		return nil, err
 	}
 
-	var expandOptions *spec.ExpandOptions
-	if len(options) > 0 {
-		expandOptions = options[0]
-		if expandOptions.RelativeBase == "" {
-			expandOptions.RelativeBase = d.specFilePath
-		}
-	} else {
-		expandOptions = &spec.ExpandOptions{
-			RelativeBase: d.specFilePath,
-		}
+	expandOptions := new(spec.ExpandOptions)
+	if len(options) > 0 && options[0] != nil {
+		*expandOptions = *options[0] // the caller may use these options with another document
+	}
+	if expandOptions.RelativeBase == "" {
+		expandOptions.RelativeBase = d.specFilePath
 	}
 
 	if expandOptions.PathLoader == nil {
