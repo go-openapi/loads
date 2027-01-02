@@ -1,5 +1,7 @@
-github.com/go-openapi/analysis v1.1.2 h1:WkGcsrBTaO2mh/oyXU/Wyfvw6NIglmg0IsITddm7TUQ=
-github.com/go-openapi/analysis v1.1.2/go.mod h1:ZJqjJ1QA6QGlVl6rmZ3zHP3FlRJj/m4mQ5+jNklqPI8=
+github.com/go-openapi/analysis v1.2.1 h1:u2r8XpruW0yMiit9SDdHuIYWyaVMCXdS74jqxuBsMaQ=
+github.com/go-openapi/analysis v1.2.1/go.mod h1:b2KZwyaoKTBPHAYn+zlZJvoepyECaftQdlVZRgSZgos=
+github.com/go-openapi/codegen/mangling v0.0.13 h1:aZEGulYyLtU9BCUkeXr7XJ27W8b649+BGoZt/nwgTAk=
+github.com/go-openapi/codegen/mangling v0.0.13/go.mod h1:Boa6mWt0Yr9LwhihnUlsvgiU96qpylG+U1X+aqvv7Ro=
 github.com/go-openapi/core/json v0.0.6 h1:Wjw8yBmvi1ziHVUf0F6jOYbne68vd2XEvUMbJQz26TE=
 github.com/go-openapi/core/json v0.0.6/go.mod h1:EoYxkC52A9uofrJkm03HbXj8gP72bGRdwCCM2PW9J1w=
 github.com/go-openapi/errors v0.23.0 h1:pFjHzz0aegNzj8GzmbuL1J3WN5gdtmr6SCrB5TrqG7M=
@@ -10,8 +12,8 @@ github.com/go-openapi/jsonpointer v1.0.6 h1:psq1RPi7GUoToJkO+92LJhSKPDg44dLeoIvy
 github.com/go-openapi/jsonpointer v1.0.6/go.mod h1:SivQgDm+pN3uDCvVXQQil0IfApWrRXBZRBQJZaexDTc=
 github.com/go-openapi/jsonreference v1.0.5 h1:r190BnYvBkHLoBXLZYe/co6QWw3N/epRhX5k61kW7ik=
 github.com/go-openapi/jsonreference v1.0.5/go.mod h1:GCGu7KK7a0fchdTZxCQh+6AwUNwKzV2AHNsPhRCM7Cg=
-github.com/go-openapi/spec v1.0.6 h1:xZM3TJ7kJpJo7aBnmTXBxtZlYP17mMjF5Z24J76lxlo=
-github.com/go-openapi/spec v1.0.6/go.mod h1:xnMSvnLW5dBDxvKpT1O+2Cna7nbMwQb+DKqb+EluNNA=
+github.com/go-openapi/spec v1.0.7 h1:5B4ChRzx+F9WFeA27UUuPgIfKM+O6Ngxz5LJhDlwyAI=
+github.com/go-openapi/spec v1.0.7/go.mod h1:xnMSvnLW5dBDxvKpT1O+2Cna7nbMwQb+DKqb+EluNNA=
 github.com/go-openapi/strfmt v0.30.0 h1:XyHSutaG4WgvC3wflUaUunSEriw/pKmvzGCgmZV+pow=
 github.com/go-openapi/strfmt v0.30.0/go.mod h1:iHOylr35Oa4fq//fIJQn7Pd2Ub2mLseL3AsxbnUKwdM=
 github.com/go-openapi/swag/conv v0.33.0 h1:/Y37TinMCy2WDY0S/GIubyAPUGfgLhpn5RLepU9uLJA=
@@ -22,8 +24,6 @@ github.com/go-openapi/swag/jsonutils/fixtures_test v0.33.0 h1:o+GXI30xsmY3sPBpXE
 github.com/go-openapi/swag/jsonutils/fixtures_test v0.33.0/go.mod h1:/oHl2SatKvSUdw9u/O58aZsCmMyzVnTW0Uho8HzvUPU=
 github.com/go-openapi/swag/loading v0.33.0 h1:PQ6L1cbG+It3TnAjjSYGDKAW+0Sr2AZm55hbZ9xUIOQ=
 github.com/go-openapi/swag/loading v0.33.0/go.mod h1:xZOoiFn3LMZaqrhhl9smQg6SZ2Ov9SSedRZI3n2wSm8=
-github.com/go-openapi/swag/mangling v0.33.0 h1:B+RRf54xYQOSVhmQ7uyizen4L6FElh6i4NnlQyVoDUk=
-github.com/go-openapi/swag/mangling v0.33.0/go.mod h1:8nPxcCSDLK5SNYrF//Fp1arJf4tDWuFgE99kU4R9eB4=
 github.com/go-openapi/swag/pools v0.33.0 h1:c373j19M+Zw3vp5kQMTY9dWz6WCbsnDpUt6pFvDlOKI=
 github.com/go-openapi/swag/pools v0.33.0/go.mod h1:AYBKEopvDB48xko87H7zZ228tfZuDmt9XO1didrxSNU=
 github.com/go-openapi/swag/stringutils v0.33.0 h1:cf0oJIucK9FYU0NgnKv/StJHiBbGWum5Ej0BCb0KGQw=
