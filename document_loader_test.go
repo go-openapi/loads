@@ -5,11 +5,14 @@ package loads
 
 import (
 	"encoding/json"
+	"io/fs"
+	"os"
 	"path/filepath"
 	"testing"
 	"testing/fstest"
 
 	"github.com/go-openapi/swag/loading"
+	"github.com/go-openapi/testify/v2/assert"
 	"github.com/go-openapi/testify/v2/require"
 )
 
@@ -38,4 +41,70 @@ func TestDocument_ExpandedKeepsLoader(t *testing.T) {
 
 	_, err = expanded.Expanded()
 	require.NoError(t, err)
+}
+
+func TestDocument_Loader(t *testing.T) {
+	t.Parallel()
+
+	t.Run("with a custom loader", func(t *testing.T) {
+		t.Parallel()
+
+		doc, err := Spec("swagger.json", WithDocLoader(loadSplitSpec))
+		require.NoError(t, err)
+
+		expanded, err := doc.Expanded()
+		require.NoError(t, err)
+		embedded, err := Embedded(json.RawMessage(splitSpec), json.RawMessage(splitSpec), WithDocLoader(loadSplitSpec))
+		require.NoError(t, err)
+
+		for name, d := range map[string]*Document{
+			"Spec": doc, "Expanded": expanded, "Pristine": doc.Pristine(), "ResetDefinitions": doc.ResetDefinitions(), "Embedded": embedded,
+		} {
+			b, err := d.Loader()("models.json")
+			require.NoError(t, err, name)
+			assert.JSONEqT(t, splitModels, string(b), name)
+		}
+	})
+
+	t.Run("with loading options", func(t *testing.T) {
+		t.Parallel()
+
+		dir := t.TempDir()
+		root := filepath.Join(dir, "root")
+		require.NoError(t, os.Mkdir(root, 0o700))
+		outside := filepath.Join(dir, "outside.json")
+		inside := filepath.Join(root, "models.json")
+		specPath := filepath.Join(root, "swagger.json")
+		for pth, content := range map[string]string{outside: splitModels, inside: splitModels, specPath: splitSpec} {
+			require.NoError(t, os.WriteFile(pth, []byte(content), 0o600))
+		}
+
+		doc, err := Spec(specPath, WithLoadingOptions(loading.WithRoot(root)))
+		require.NoError(t, err)
+		expanded, err := doc.Expanded()
+		require.NoError(t, err)
+
+		for name, d := range map[string]*Document{"Spec": doc, "Expanded": expanded, "Pristine": doc.Pristine()} {
+			_, err = d.Loader()(inside)
+			require.NoError(t, err, name)
+
+			_, err = d.Loader()(outside)
+			require.Error(t, err, name)
+
+			// the options of the document win over those of the call
+			_, err = d.Loader()(outside, loading.WithRoot(dir))
+			require.Error(t, err, name)
+		}
+	})
+
+	t.Run("without a loader", func(t *testing.T) {
+		t.Parallel()
+
+		load := new(Document).Loader()
+		require.NotNil(t, load)
+		_, err := load(optionFixture)
+		require.NoError(t, err)
+		_, err = load("missing.json")
+		require.ErrorIs(t, err, fs.ErrNotExist)
+	})
 }

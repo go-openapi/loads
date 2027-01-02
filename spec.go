@@ -231,6 +231,22 @@ func (d *Document) Expanded(options ...*spec.ExpandOptions) (*Document, error) {
 	return dd, nil
 }
 
+// Loader returns the loader of this document. It always applies the options set by [WithLoadingOptions].
+//
+// Use it to load other documents like this one, for example to resolve a $ref that remains in a recursive schema
+// after [Document.Expanded]. A confined document then stays confined: these options
+// win over the ones passed to the returned loader.
+//
+// Loader returns the package-level loader when the document has none. It never returns nil.
+func (d *Document) Loader() DocLoader {
+	ldr := d.pathLoader
+	if ldr == nil {
+		ldr = defaultLoader
+	}
+
+	return LoaderWithOptions(ldr.chain, ldr.loadingOptions...)
+}
+
 // BasePath the base path for the API specified by this spec.
 func (d *Document) BasePath() string {
 	if d.spec == nil {
