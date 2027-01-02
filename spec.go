@@ -178,7 +178,7 @@ func toJSON(in json.RawMessage, opts []loading.Option) (json.RawMessage, error) 
 	return d, nil
 }
 
-// Expanded expands the $ref fields in the spec [Document] and returns a new expanded [Document].
+// Expanded expands the $ref fields in the spec [Document] and returns a new expanded [Document], with the same loader.
 //
 // Security: expansion resolves every "$ref" by calling the document's loader recursively, so
 // the spec contents drive further loads. A spec from an untrusted source can thus trigger
@@ -226,6 +226,7 @@ func (d *Document) Expanded(options ...*spec.ExpandOptions) (*Document, error) {
 		schema:       spec.MustLoadSwagger20Schema(),
 		raw:          d.raw,
 		origSpec:     d.origSpec,
+		pathLoader:   d.pathLoader,
 	}
 	return dd, nil
 }
