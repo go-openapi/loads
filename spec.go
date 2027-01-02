@@ -178,7 +178,7 @@ func toJSON(in json.RawMessage, opts []loading.Option) (json.RawMessage, error) 
 	return d, nil
 }
 
-// Expanded expands the $ref fields in the spec [Document] and returns a new expanded [Document].
+// Expanded expands the $ref fields in the spec [Document] and returns a new expanded [Document], with the same loader.
 //
 // Security: expansion resolves every "$ref" by calling the document's loader recursively, so
 // the spec contents drive further loads. A spec from an untrusted source can thus trigger
@@ -193,16 +193,12 @@ func (d *Document) Expanded(options ...*spec.ExpandOptions) (*Document, error) {
 		return nil, err
 	}
 
-	var expandOptions *spec.ExpandOptions
-	if len(options) > 0 {
-		expandOptions = options[0]
-		if expandOptions.RelativeBase == "" {
-			expandOptions.RelativeBase = d.specFilePath
-		}
-	} else {
-		expandOptions = &spec.ExpandOptions{
-			RelativeBase: d.specFilePath,
-		}
+	expandOptions := new(spec.ExpandOptions)
+	if len(options) > 0 && options[0] != nil {
+		*expandOptions = *options[0] // the caller may use these options with another document
+	}
+	if expandOptions.RelativeBase == "" {
+		expandOptions.RelativeBase = d.specFilePath
 	}
 
 	if expandOptions.PathLoader == nil {
@@ -226,8 +222,25 @@ func (d *Document) Expanded(options ...*spec.ExpandOptions) (*Document, error) {
 		schema:       spec.MustLoadSwagger20Schema(),
 		raw:          d.raw,
 		origSpec:     d.origSpec,
+		pathLoader:   d.pathLoader,
 	}
 	return dd, nil
+}
+
+// Loader returns the loader of this document. It always applies the options set by [WithLoadingOptions].
+//
+// Use it to load other documents like this one, for example to resolve a $ref that remains in a recursive schema
+// after [Document.Expanded]. A confined document then stays confined: these options
+// win over the ones passed to the returned loader.
+//
+// Loader returns the package-level loader when the document has none. It never returns nil.
+func (d *Document) Loader() DocLoader {
+	ldr := d.pathLoader
+	if ldr == nil {
+		ldr = defaultLoader
+	}
+
+	return LoaderWithOptions(ldr.chain, ldr.loadingOptions...)
 }
 
 // BasePath the base path for the API specified by this spec.
